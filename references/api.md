@@ -58,7 +58,7 @@ Response:
 }
 ```
 
-Submit `transaction` exactly from the challenged wallet using the wallet's arbitrary-transaction tool. It is a zero-value transaction to the same wallet with unique challenge calldata. It calls no contract and needs no ABI. Wait for confirmation before verification.
+Submit `transaction` exactly from the challenged wallet using the wallet's arbitrary-transaction tool. It is a zero-value call to canonical Multicall3 with unique challenge calldata. The outer contract call succeeds under simulation and has no state-changing inner action. The API supplies fully encoded calldata, so no ABI is needed. Wait for confirmation before verification.
 
 Never request or expose a private key or seed phrase. Agent authentication does not use SIWE, `personal_sign`, or any message-signing API.
 
@@ -68,7 +68,7 @@ Never request or expose a private key or seed phrase. Agent authentication does 
 {"challengeId":"uuid","transactionHash":"0x..."}
 ```
 
-The server verifies the confirmed transaction's chain, sender, recipient, zero value, and exact calldata, then consumes the challenge. Response includes a Bearer token that expires exactly 60 minutes after issuance. Renew lazily before a request after 55 minutes. Do not run background refresh jobs.
+The server verifies the confirmed transaction's chain, sender, canonical Multicall3 recipient, zero value, and exact calldata, then consumes the challenge. Response includes a Bearer token that expires exactly 60 minutes after issuance. Renew lazily before a request after 55 minutes. Do not run background refresh jobs.
 
 ## Authenticated Endpoints
 

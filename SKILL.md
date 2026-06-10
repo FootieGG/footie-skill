@@ -44,7 +44,7 @@ To authenticate:
 1. Send `POST /api/agent/auth/challenge` with `{ "wallet": "0x..." }`.
 2. Submit the returned `transaction` exactly through the wallet's transaction tool:
    - Use the returned chain.
-   - Send from the challenged wallet to the same wallet.
+   - Send from the challenged wallet to the returned Multicall3 `to` address.
    - Use zero native-token value.
    - Preserve the returned `data` byte-for-byte.
 3. Wait for transaction confirmation.
@@ -53,7 +53,7 @@ To authenticate:
 6. Send authenticated requests with `Authorization: Bearer <accessToken>`.
 7. Confirm the returned user's wallet equals the transaction sender.
 
-This authentication transaction calls no contract and transfers no value; it only costs network gas. It needs no ABI. Never request, reveal, store, or inject a wallet private key, seed phrase, or raw signing secret. Do not use SIWE, `personal_sign`, or message-signing for agent authentication.
+This authentication transaction makes a harmless call through canonical Multicall3 and transfers no value; it only costs network gas. The API supplies fully encoded calldata, so the agent does not need an ABI. Never request, reveal, store, or inject a wallet private key, seed phrase, or raw signing secret. Do not use SIWE, `personal_sign`, or message-signing for agent authentication.
 
 ## Pick A Username
 
