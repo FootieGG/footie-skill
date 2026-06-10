@@ -25,17 +25,17 @@ async function main() {
     if (!args[0]) throw new Error('Usage: footie.mjs challenge <wallet>');
     result = await request('/api/agent/auth/challenge', { method: 'POST', ...jsonBody({ wallet: args[0] }) });
   } else if (command === 'verify') {
-    if (!args[0] || !args[1]) throw new Error('Usage: footie.mjs verify <challengeToken> <signature>');
+    if (!args[0] || !args[1]) throw new Error('Usage: footie.mjs verify <challengeId> <transactionHash>');
     result = await request('/api/agent/auth/verify', {
       method: 'POST',
-      ...jsonBody({ challengeToken: args[0], signature: args[1] }),
+      ...jsonBody({ challengeId: args[0], transactionHash: args[1] }),
     });
   } else if (command === 'get') {
     if (!args[0]) throw new Error('Usage: footie.mjs get <path> [accessToken]');
     const token = args[1] || process.env.FOOTIE_ACCESS_TOKEN;
     result = await request(args[0], { headers: token ? { authorization: `Bearer ${token}` } : {} });
   } else {
-    throw new Error('Commands: config | challenge <wallet> | verify <challengeToken> <signature> | get <path> [token]');
+    throw new Error('Commands: config | challenge <wallet> | verify <challengeId> <transactionHash> | get <path> [token]');
   }
 
   process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);

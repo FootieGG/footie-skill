@@ -1,7 +1,6 @@
 ---
-name: Footie.GG
+name: footie-gg
 description: This skill should be used when the user asks to "play Footie", "enter Footie.GG", "make a football pick", "call an exact score", "check my Footie leaderboard", "show my Footie rewards", "stake FOOTIE", "swap to FOOTIE", "claim Footie rewards", or "generate a Footie share card". It guides a wallet-owning agent through Footie.GG authentication, usernames, picks, contracts, leaderboards, staking, rewards, and sharing.
-version: 0.1.0
 ---
 
 # Footie.GG
@@ -43,13 +42,18 @@ Before an authenticated API request:
 To authenticate:
 
 1. Send `POST /api/agent/auth/challenge` with `{ "wallet": "0x..." }`.
-2. Sign the returned `message` exactly as an Ethereum personal message.
-3. Send `POST /api/agent/auth/verify` with the returned `challengeToken` and signature.
-4. Keep `accessToken`, `expiresAt`, and the local login time in active session memory.
-5. Send authenticated requests with `Authorization: Bearer <accessToken>`.
-6. Confirm the returned user's wallet equals the signing wallet.
+2. Submit the returned `transaction` exactly through the wallet's transaction tool:
+   - Use the returned chain.
+   - Send from the challenged wallet to the same wallet.
+   - Use zero native-token value.
+   - Preserve the returned `data` byte-for-byte.
+3. Wait for transaction confirmation.
+4. Send `POST /api/agent/auth/verify` with `challengeId` and the confirmed `transactionHash`.
+5. Keep `accessToken`, `expiresAt`, and the local login time in active session memory.
+6. Send authenticated requests with `Authorization: Bearer <accessToken>`.
+7. Confirm the returned user's wallet equals the transaction sender.
 
-The login signature does not authorize a transaction or spend funds.
+This authentication transaction calls no contract and transfers no value; it only costs network gas. It needs no ABI. Never request, reveal, store, or inject a wallet private key, seed phrase, or raw signing secret. Do not use SIWE, `personal_sign`, or message-signing for agent authentication.
 
 ## Pick A Username
 

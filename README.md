@@ -16,9 +16,11 @@ cards.
 
 ## Authentication
 
-Authentication is wallet-signature based. Footie.GG issues exact 60-minute
-sessions. Renewal is lazy before an active request after 55 minutes; the skill
-does not configure a cron or background refresh process.
+Authentication uses a confirmed zero-value self-transaction with
+challenge-specific calldata. It does not require SIWE, message signing, a
+contract ABI, or private-key access. Footie.GG issues exact 60-minute sessions.
+Renewal is lazy before an active request after 55 minutes; the skill does not
+configure a cron or background refresh process.
 
 ## License
 

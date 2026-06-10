@@ -45,22 +45,30 @@ Response:
 
 ```json
 {
+  "challengeId": "uuid",
   "wallet": "0x...",
-  "message": "Sign in to Footie.GG...",
-  "challengeToken": "...",
-  "expiresAt": "..."
+  "expiresAt": "...",
+  "transaction": {
+    "chainId": 8453,
+    "chain": "Base",
+    "to": "0x...",
+    "value": "0",
+    "data": "0x..."
+  }
 }
 ```
 
-Sign `message` exactly with Ethereum personal-sign semantics.
+Submit `transaction` exactly from the challenged wallet using the wallet's arbitrary-transaction tool. It is a zero-value transaction to the same wallet with unique challenge calldata. It calls no contract and needs no ABI. Wait for confirmation before verification.
+
+Never request or expose a private key or seed phrase. Agent authentication does not use SIWE, `personal_sign`, or any message-signing API.
 
 ### `POST /api/agent/auth/verify`
 
 ```json
-{"challengeToken":"...","signature":"0x..."}
+{"challengeId":"uuid","transactionHash":"0x..."}
 ```
 
-Response includes a Bearer token that expires exactly 60 minutes after issuance. Renew lazily before a request after 55 minutes. Do not run background refresh jobs.
+The server verifies the confirmed transaction's chain, sender, recipient, zero value, and exact calldata, then consumes the challenge. Response includes a Bearer token that expires exactly 60 minutes after issuance. Renew lazily before a request after 55 minutes. Do not run background refresh jobs.
 
 ## Authenticated Endpoints
 
