@@ -1,0 +1,21 @@
+[
+  {"type":"function","name":"entryFee","stateMutability":"view","inputs":[],"outputs":[{"name":"","type":"uint256"}]},
+  {"type":"function","name":"MAX_ENTER_BATCH","stateMutability":"view","inputs":[],"outputs":[{"name":"","type":"uint256"}]},
+  {"type":"function","name":"getPool","stateMutability":"view","inputs":[{"name":"poolId","type":"uint256"}],"outputs":[{"name":"","type":"tuple","components":[{"name":"competitionId","type":"uint256"},{"name":"lockAt","type":"uint256"},{"name":"jackpotBps","type":"uint256"},{"name":"referralBps","type":"uint256"},{"name":"stakerRewardBps","type":"uint256"},{"name":"stakingRewards","type":"address"},{"name":"totalDeposited","type":"uint256"},{"name":"totalPayout","type":"uint256"},{"name":"outstanding","type":"uint256"},{"name":"proposedAt","type":"uint256"},{"name":"finalizedAt","type":"uint256"},{"name":"merkleRoot","type":"bytes32"},{"name":"phase","type":"uint8"},{"name":"isOverall","type":"bool"}]}]},
+  {"type":"function","name":"hasEntered","stateMutability":"view","inputs":[{"name":"poolId","type":"uint256"},{"name":"player","type":"address"},{"name":"matchId","type":"bytes32"}],"outputs":[{"name":"","type":"bool"}]},
+  {"type":"function","name":"enter","stateMutability":"nonpayable","inputs":[{"name":"poolId","type":"uint256"},{"name":"matchId","type":"bytes32"}],"outputs":[]},
+  {"type":"function","name":"enter","stateMutability":"nonpayable","inputs":[{"name":"poolId","type":"uint256"},{"name":"matchId","type":"bytes32"},{"name":"referrer","type":"address"}],"outputs":[]},
+  {"type":"function","name":"enterMany","stateMutability":"nonpayable","inputs":[{"name":"poolId","type":"uint256"},{"name":"matchIds","type":"bytes32[]"},{"name":"referrer","type":"address"}],"outputs":[]},
+  {"type":"function","name":"claim","stateMutability":"nonpayable","inputs":[{"name":"poolId","type":"uint256"},{"name":"amount","type":"uint256"},{"name":"proof","type":"bytes32[]"}],"outputs":[]},
+  {"type":"function","name":"claimed","stateMutability":"view","inputs":[{"name":"poolId","type":"uint256"},{"name":"player","type":"address"}],"outputs":[{"name":"","type":"bool"}]},
+  {"type":"event","name":"Entered","anonymous":false,"inputs":[{"name":"poolId","type":"uint256","indexed":true},{"name":"player","type":"address","indexed":true},{"name":"matchId","type":"bytes32","indexed":true},{"name":"amount","type":"uint256","indexed":false}]},
+  {"type":"event","name":"Claimed","anonymous":false,"inputs":[{"name":"poolId","type":"uint256","indexed":true},{"name":"player","type":"address","indexed":true},{"name":"amount","type":"uint256","indexed":false}]},
+  {"type":"error","name":"ZeroEntryFee","inputs":[]},
+  {"type":"error","name":"NotARound","inputs":[]},
+  {"type":"error","name":"PoolLocked","inputs":[]},
+  {"type":"error","name":"AlreadyEntered","inputs":[]},
+  {"type":"error","name":"WrongPhase","inputs":[]},
+  {"type":"error","name":"UnknownPool","inputs":[]},
+  {"type":"error","name":"InvalidProof","inputs":[]},
+  {"type":"error","name":"AlreadyClaimed","inputs":[]}
+]
